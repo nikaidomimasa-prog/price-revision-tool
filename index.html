@@ -71,10 +71,43 @@
   </section>
 </main>
 
+<main class="screen">
+  <section id="quote" hidden>
+    <h2>5. 見積書を作る(単品・セット)</h2>
+    <p class="row">
+      <label class="inline">区分 <select id="qtype"><option value="item">単品</option><option value="set">セット</option></select></label>
+      <label class="inline">品番 <input id="qcode" list="qcodes" autocomplete="off" placeholder="品番を入力か選択"></label>
+      <datalist id="qcodes"></datalist>
+      <label class="inline">数量 <input type="number" id="qqty" min="0" step="any" value="1"></label>
+      <button type="button" id="qadd">明細に追加</button>
+      <span id="qhint"></span>
+    </p>
+    <div class="scroll"><table id="qtable"></table></div>
+    <p id="qtotal"></p>
+    <div class="grid">
+      <label>宛先の会社名<input id="qto"></label>
+      <label>差出人<input id="qfrom"></label>
+      <label>件名<input id="qsubject"></label>
+      <label>見積番号<input id="qno"></label>
+      <label>見積日<input type="date" id="qdate"></label>
+      <label>納期<input id="qdelivery" placeholder="例: ご注文後約2か月"></label>
+      <label>有効期限<input id="qvalid" placeholder="例: 見積日より30日"></label>
+    </div>
+    <label class="block">備考<textarea id="qmemo" rows="2"></textarea></label>
+    <p class="row">
+      <button type="button" id="qmake">見積書を表示</button>
+      <button type="button" id="qprint">印刷・PDF保存</button>
+      <button type="button" id="qexcel">Excelで保存</button>
+    </p>
+    <ul id="qwarnings"></ul>
+  </section>
+</main>
+
 <article id="letter" hidden></article>
 
 <script src="vendor/exceljs.min.js"></script>
 <script src="logic.js"></script>
+<script src="quote.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

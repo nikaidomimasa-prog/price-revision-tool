@@ -94,7 +94,9 @@
     const col = columns(table[0]);
     requireColumns(col, ['商品コード', '中止品(中止品でない：0、中止品：1)'], '商品台帳');
     const c = col('商品コード'), stop = col('中止品(中止品でない：0、中止品：1)');
-    return { codes: new Set(table.slice(1).map(r => r[c])), stopped: new Set(table.slice(1).filter(r => r[stop] === '1').map(r => r[c])) };
+    const nameAt = col('商品名'), costAt = col('仕入標準単価');
+    const items = new Map(table.slice(1).map(r => [r[c], { name: r[nameAt] || '', cost: toNumber(r[costAt] || '') || 0 }]));
+    return { items, codes: new Set(table.slice(1).map(r => r[c])), stopped: new Set(table.slice(1).filter(r => r[stop] === '1').map(r => r[c])) };
   }
 
   function parseBom(table) {
@@ -112,7 +114,7 @@
     const get = (r, name) => { const i = col(name); return i < 0 ? '' : r[i] || ''; };
     const rows = table.slice(1).map(r => ({
       customer: get(r, '得意先名').trim(), code: get(r, '商品コード').trim(), name: get(r, '商品名'),
-      price: toNumber(get(r, '単価')), lotUnit: get(r, 'ロット単位(0:～、1:LOT)'), memo: get(r, '記事'), updated: get(r, '更新日')
+      price: toNumber(get(r, '単価')), lot: toNumber(get(r, 'ロット数')) || 0, lotUnit: get(r, 'ロット単位(0:～、1:LOT)'), memo: get(r, '記事'), updated: get(r, '更新日')
     }));
     /* 単価が行番号そのままの台帳は仮データとみなす */
     const placeholder = rows.length > 10 && rows.every((r, i) => r.price === i + 1);

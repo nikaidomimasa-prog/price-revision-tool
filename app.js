@@ -167,6 +167,7 @@
     $('letter').hidden = true;
     $('letter').replaceChildren();
     $('summary').replaceChildren();
+    window.Quote.update(result ? data : null, { margin: Number($('margin').value) / 100, decimals: Number($('decimals').value) });
     if (!result) return;
     const s = result.summary;
     [['対象の行', s.rows], ['品番', s.codes], ['改定価格が未定の行', s.undecided], ['売単価0円の行', s.zeroSell],
