@@ -1,0 +1,8 @@
+# データは置かない
+*.csv
+*.CSV
+*.xlsx
+*.xls
+*.pdf
+vercel.json
+.vercel

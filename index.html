@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>価格改定ツール</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="screen">
+  <h1>価格改定ツール</h1>
+  <p>ファイルはこのブラウザの中だけで処理します。外部には送りません。</p>
+</header>
+
+<main class="screen">
+  <section>
+    <h2>1. ファイルを読み込む</h2>
+    <div class="files">
+      <label>実績表(xlsx)<span>必須</span><input type="file" data-kind="results" accept=".xlsx"><em id="st-results">未読み込み</em></label>
+      <label>商品台帳(CSV)<input type="file" data-kind="master" accept=".csv"><em id="st-master">未読み込み</em></label>
+      <label>セット逆展開表(CSV)<input type="file" data-kind="bom" accept=".csv"><em id="st-bom">未読み込み</em></label>
+      <label>得意先単価台帳(CSV)<input type="file" data-kind="ledger" accept=".csv"><em id="st-ledger">未読み込み</em></label>
+    </div>
+    <p class="row">
+      <label class="inline"><input type="checkbox" id="remember"> このパソコンに保存して、次回も使う(共用パソコンではオフ)</label>
+      <button type="button" id="clear">読み込んだデータを消す</button>
+    </p>
+    <p id="message" role="alert"></p>
+  </section>
+
+  <section>
+    <h2>2. 条件</h2>
+    <p class="row">
+      <label class="inline">粗利率 <input type="number" id="margin" min="0" max="99" step="0.1" value="15"> %</label>
+      <label class="inline">売単価の小数桁 <select id="decimals"><option>0</option><option>1</option><option selected>2</option></select></label>
+    </p>
+    <div id="summary" class="cards"></div>
+  </section>
+
+  <section id="result" hidden>
+    <h2>3. 結果</h2>
+    <nav id="tabs"></nav>
+    <p class="row">
+      <input type="search" id="search" placeholder="品番・品名・得意先などで絞り込み">
+      <span id="count"></span>
+      <button type="button" id="export">Excelで保存</button>
+    </p>
+    <div class="scroll"><table id="table"></table></div>
+    <p class="row"><button type="button" id="prev">前の200件</button><button type="button" id="next">次の200件</button></p>
+  </section>
+
+  <section id="notice" hidden>
+    <h2>4. 値上げ案内を作る</h2>
+    <div class="grid">
+      <label>宛先の会社名<input id="to" placeholder="株式会社〇〇"></label>
+      <label>差出人<input id="from" placeholder="自社の会社名・担当者名"></label>
+      <label>適用日<input type="date" id="apply"></label>
+      <label>適用の区切り<select id="basis"><option>ご注文分</option><option>出荷分</option></select></label>
+      <label>品目を取り込む得意先<select id="source"></select></label>
+    </div>
+    <label class="block">品番を追加(改行・空白・カンマ区切り)<textarea id="codes" rows="3"></textarea></label>
+    <p class="row">
+      <label class="inline"><input type="checkbox" id="showCurrent"> 現行単価の欄を出す</label>
+      <button type="button" id="make">案内文を作る</button>
+      <button type="button" id="print">印刷・PDF保存</button>
+    </p>
+    <ul id="warnings"></ul>
+  </section>
+</main>
+
+<article id="letter" hidden></article>
+
+<script src="vendor/exceljs.min.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
